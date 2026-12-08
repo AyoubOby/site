@@ -3,205 +3,497 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ayoub · Portfolio</title>
+  <title>Ayoub · Full-Stack & Web Developer</title>
   
   <!-- Modern Typography & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="icon" type="image/x-icon" href="1.png">
 
   <style>
     :root {
-      --bg: #07080a;
-      --card-bg: rgba(18, 18, 22, 0.85);
-      --border-gold: rgba(212, 175, 55, 0.25);
-      --border-gold-hover: rgba(212, 175, 55, 0.8);
+      --bg: #060709;
+      --surface: #0d0f13;
+      --surface-elevated: #13161c;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(212, 175, 55, 0.28);
+      --border-gold-bright: rgba(212, 175, 55, 0.75);
       
-      /* Gold Palette */
-      --gold-light: #f3e5ab;
+      /* Precision Gold Palette */
+      --gold-light: #f6e7b2;
       --gold-main: #d4af37;
-      --gold-dark: #b8860b;
-      --gold-deep: #8b6508;
+      --gold-dark: #9e7b18;
       
-      --text-main: #f5f5f7;
-      --text-muted: #9a9a9e;
+      --text-main: #f4f4f6;
+      --text-secondary: #9ca3af;
+      --text-dim: #6b7280;
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Gold Ambient Glow Backgrounds */
-    .bg-glow-1 {
+    /* Subtle Architectural Engineering Grid */
+    body::before {
+      content: '';
       position: fixed;
-      top: -150px;
-      right: -100px;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(184, 134, 11, 0.12) 0%, rgba(0,0,0,0) 70%);
-      border-radius: 50%;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
       pointer-events: none;
       z-index: 0;
     }
 
-    .bg-glow-2 {
+    /* Top Ambient Spotlight */
+    .top-spotlight {
       position: fixed;
-      bottom: -150px;
-      left: -100px;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, rgba(0,0,0,0) 70%);
-      border-radius: 50%;
+      top: -220px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 450px;
+      background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
       pointer-events: none;
       z-index: 0;
+    }
+
+    /* Top Frosted Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6, 7, 9, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand span {
+      color: var(--gold-main);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active-link {
+      color: var(--gold-light);
+    }
+
+    .nav-cta {
+      padding: 7px 14px;
+      border-radius: 6px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light) !important;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem !important;
+      flex-shrink: 0;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold-main);
+      color: #000 !important;
+      border-color: var(--gold-main);
+    }
+
+    /* Mobile Sub-Nav Pill Bar (hidden on desktop) */
+    .mobile-subnav {
+      display: none;
     }
 
     /* Container */
     .container {
-      max-width: 980px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 60px 24px 100px;
+      padding: 64px 24px 110px;
       position: relative;
       z-index: 1;
     }
 
-    /* Header Section */
+    /* Hero Section */
     header {
-      margin-bottom: 50px;
+      margin-bottom: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
     }
 
-    .status-badge {
+    .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(212, 175, 55, 0.08);
+      background: rgba(212, 175, 55, 0.06);
       border: 1px solid var(--border-gold);
-      padding: 6px 14px;
-      border-radius: 30px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--gold-main);
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      margin-bottom: 20px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--gold-light);
+      margin-bottom: 24px;
     }
 
     .status-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--gold-main);
+      width: 7px;
+      height: 7px;
+      background: #22c55e;
       border-radius: 50%;
-      box-shadow: 0 0 10px var(--gold-main);
-      animation: pulse 2s infinite;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulse 2.2s infinite;
     }
 
     h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      font-size: clamp(2.35rem, 6.5vw, 4.4rem);
       font-weight: 700;
-      line-height: 1.1;
-      margin-bottom: 16px;
-      letter-spacing: -1px;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
     }
 
     h1 span.highlight {
-      background: linear-gradient(135deg, #fff 0%, var(--gold-light) 30%, var(--gold-main) 70%, var(--gold-dark) 100%);
+      background: linear-gradient(120deg, #ffffff 10%, var(--gold-light) 45%, var(--gold-main) 85%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .bio {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      max-width: 520px;
-      line-height: 1.6;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 580px;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-main) 100%);
+      color: #060709;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) {
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35);
+      }
+      .btn-primary:hover i {
+        transform: translateY(3px);
+      }
+    }
+
+    .btn-primary i {
+      transition: transform 0.25s ease;
+    }
+
+    /* Button Click Ripple Effect */
+    .btn-ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      transform: scale(0);
+      animation: rippleAnim 0.6s linear;
+      pointer-events: none;
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) {
+      .btn-secondary:hover {
+        border-color: var(--border-gold);
+        background: var(--surface-elevated);
+      }
     }
 
     /* Section Headers */
-    .section-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--gold-main);
-      margin-bottom: 24px;
+    section {
+      scroll-margin-top: 108px;
+    }
+
+    .section-header {
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      transition: border-color 0.4s ease;
     }
 
-    .section-title::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, var(--border-gold), transparent);
+    .section-header.highlight-flash {
+      border-bottom-color: var(--gold-main);
+      animation: headerGlowPulse 1.1s ease-out;
     }
 
-    /* Grid Systems */
-    .featured-grid {
+    @keyframes headerGlowPulse {
+      0% {
+        box-shadow: 0 8px 24px -10px rgba(212, 175, 55, 0.7);
+      }
+      100% {
+        box-shadow: 0 8px 24px -10px rgba(212, 175, 55, 0);
+      }
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--gold-main);
+    }
+
+    .section-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    /* Bento Featured Grid */
+    .bento-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 20px;
-      margin-bottom: 50px;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      margin-bottom: 64px;
     }
 
+    .bento-main {
+      grid-column: span 7;
+    }
+
+    .bento-side {
+      grid-column: span 5;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Standard Projects Grid (Safe for all phone widths) */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
-      margin-bottom: 50px;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+      gap: 16px;
+      margin-bottom: 64px;
     }
 
-    /* Distinct Gold & Dark Case (Card) Styling */
+    /* Sleek Modern Card with Interactive Mouse Spotlight */
     .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border-gold);
-      border-radius: 16px;
-      padding: 26px;
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
       text-decoration: none;
       color: inherit;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
       position: relative;
       overflow: hidden;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .card::before {
+    /* Native mobile press feedback */
+    .card:active {
+      transform: scale(0.985);
+      border-color: var(--border-gold-bright);
+      background: var(--surface-elevated);
+    }
+
+    /* Staggered Card Reveal Animation on Section Navigation */
+    .card.reveal-pop {
+      animation: cardCascade 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+
+    @keyframes cardCascade {
+      0% {
+        opacity: 0.25;
+        transform: translateY(22px) scale(0.97);
+        border-color: var(--border-gold-bright);
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+      }
+      60% {
+        border-color: var(--border-gold);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        border-color: var(--border);
+        box-shadow: none;
+      }
+    }
+
+    .card.featured-hero.reveal-pop {
+      animation: cardCascadeHero 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+
+    @keyframes cardCascadeHero {
+      0% {
+        opacity: 0.25;
+        transform: translateY(22px) scale(0.97);
+        border-color: var(--border-gold-bright);
+        box-shadow: 0 0 28px rgba(212, 175, 55, 0.3);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        border-color: var(--border-gold);
+        box-shadow: none;
+      }
+    }
+
+    .card::after {
       content: '';
       position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
-      opacity: 0.3;
-      transition: opacity 0.35s ease;
+      inset: 0;
+      background: radial-gradient(450px circle at var(--mouse-x) var(--mouse-y), rgba(212, 175, 55, 0.11), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
     }
 
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: var(--border-gold-hover);
-      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.15);
+    @media (hover: hover) {
+      .card:hover {
+        transform: translateY(-3px);
+        border-color: var(--border-gold-bright);
+        background: var(--surface-elevated);
+      }
+      .card:hover::after {
+        opacity: 1;
+      }
+      .card:hover .card-icon {
+        background: var(--gold-main);
+        color: #060709;
+        border-color: var(--gold-main);
+      }
+      .card:hover .card-arrow {
+        color: var(--gold-light);
+        transform: translate(2px, -2px);
+      }
+      .card:hover .card-title {
+        color: var(--gold-light);
+      }
+      .card:hover .tag {
+        border-color: rgba(212, 175, 55, 0.22);
+        color: var(--text-secondary);
+      }
     }
 
-    .card:hover::before {
-      opacity: 1;
+    .card.featured-hero {
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.09) 0%, var(--surface) 60%);
+      border-color: var(--border-gold);
+      padding: 32px;
+      height: 100%;
     }
 
     .card-top {
@@ -209,300 +501,646 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
     }
 
     .card-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: rgba(212, 175, 55, 0.05);
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: rgba(212, 175, 55, 0.07);
       border: 1px solid var(--border-gold);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
+      font-size: 1.05rem;
       color: var(--gold-main);
-      transition: all 0.35s ease;
+      transition: all 0.25s ease;
     }
 
-    .card:hover .card-icon {
-      background: var(--gold-main);
-      color: #000;
-      box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+    .card-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-new {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
     }
 
     .card-arrow {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      opacity: 0.5;
-      transform: translate(-3px, 3px);
-      transition: all 0.35s ease;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+      transition: transform 0.25s ease, color 0.25s ease;
     }
 
-    .card:hover .card-arrow {
-      opacity: 1;
-      color: var(--gold-main);
-      transform: translate(0, 0);
+    .card-body {
+      position: relative;
+      z-index: 1;
     }
 
     .card-title {
       font-family: 'Space Grotesk', sans-serif;
       font-size: 1.15rem;
       font-weight: 600;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: var(--text-main);
-      transition: color 0.3s ease;
+      transition: color 0.2s ease;
     }
 
-    .card:hover .card-title {
-      color: var(--gold-light);
+    .featured-hero .card-title {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
     }
 
     .card-desc {
       font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.5;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 18px;
     }
 
-    /* Featured Cards Style */
-    .card.featured {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(18, 18, 22, 0.95));
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      padding: 30px;
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 4px;
     }
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border-gold);
-      padding-top: 30px;
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 15px;
-      color: var(--text-muted);
-      font-size: 0.88rem;
+      gap: 16px;
+      color: var(--text-dim);
+      font-size: 0.85rem;
     }
 
     footer a {
-      color: var(--gold-main);
+      color: var(--text-secondary);
       text-decoration: none;
-      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: var(--gold-light);
     }
 
     .social-links {
       display: flex;
-      gap: 12px;
+      gap: 10px;
     }
 
     .social-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--card-bg);
-      border: 1px solid var(--border-gold);
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--gold-main);
+      color: var(--text-secondary);
       text-decoration: none;
-      transition: all 0.3s ease;
+      transition: all 0.2s ease;
     }
 
     .social-btn:hover {
-      color: #000;
+      color: #060709;
       background: var(--gold-main);
-      box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
-      transform: translateY(-2px);
-    }
-
-    /* Floating Instagram CTA */
-    .float-contact {
-      position: fixed;
-      bottom: 28px;
-      right: 28px;
-      background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
-      color: #000;
-      padding: 12px 22px;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.9rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 10px 25px rgba(184, 134, 11, 0.4);
-      transition: all 0.3s ease;
-      z-index: 99;
-    }
-
-    .float-contact:hover {
-      transform: scale(1.05) translateY(-3px);
-      box-shadow: 0 15px 30px rgba(212, 175, 55, 0.6);
-      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 100%);
+      border-color: var(--gold-main);
     }
 
     @keyframes pulse {
-      0% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
-      100% { opacity: 1; transform: scale(1); }
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* Mobile & Tablet Responsive Layout */
+    @media (max-width: 820px) {
+      .bento-main, .bento-side {
+        grid-column: span 12;
+      }
+
+      .nav-inner {
+        padding: 12px 18px;
+      }
+
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+
+      /* Scrollable Quick-Jump Pill Bar for Phones */
+      .mobile-subnav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 18px 10px;
+        overflow-x: auto;
+        border-top: 1px solid rgba(255, 255, 255, 0.04);
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .mobile-subnav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .mobile-subnav a {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+        color: var(--text-secondary);
+        text-decoration: none;
+        padding: 5px 11px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+      }
+
+      .mobile-subnav a.active-link {
+        color: var(--gold-light);
+        border-color: var(--border-gold);
+        background: rgba(212, 175, 55, 0.1);
+      }
+
+      .container {
+        padding: 40px 18px 84px;
+      }
+
+      header {
+        margin-bottom: 52px;
+      }
+
+      .card, .card.featured-hero {
+        padding: 20px;
+      }
+
+      .featured-hero .card-title {
+        font-size: 1.25rem;
+      }
+
+      .bento-grid, .projects-grid {
+        margin-bottom: 48px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions {
+        flex-direction: column;
+      }
+      .hero-actions a {
+        width: 100%;
+      }
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="bg-glow-1"></div>
-  <div class="bg-glow-2"></div>
+  <div class="top-spotlight"></div>
 
-  <div class="container">
+  <!-- Minimal Sticky Navbar -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#top" class="brand" data-scroll-target="top">AYOUB<span>.DEV</span></a>
+      <div class="nav-links">
+        <a href="#highlights" data-scroll-target="highlights">Highlights</a>
+        <a href="#projects" data-scroll-target="projects">Web</a>
+        <a href="#apps" data-scroll-target="apps">Apps & APKs</a>
+        <a href="#connect" data-scroll-target="connect">Connect</a>
+        <a href="https://www.instagram.com/ayoub_0by/" target="_blank" class="nav-cta">DM @ayoub_0by</a>
+      </div>
+    </div>
+
+    <!-- Mobile Quick-Jump Animated Navigation -->
+    <div class="mobile-subnav">
+      <a href="#highlights" data-scroll-target="highlights">01 · Highlights</a>
+      <a href="#projects" data-scroll-target="projects">02 · Web</a>
+      <a href="#apps" data-scroll-target="apps">03 · Apps & APKs</a>
+      <a href="#connect" data-scroll-target="connect">04 · Connect</a>
+    </div>
+  </nav>
+
+  <div class="container" id="top">
     
     <!-- Header -->
     <header>
-      <div class="status-badge">
-        <span class="status-dot"></span> Available & Building
+      <div class="status-pill">
+        <span class="status-dot"></span> Open to collaborations & builds
       </div>
-      <h1>Hey, I'm <span class="highlight">Ayoub</span></h1>
-      <p class="bio">A full-stack & web developer building sleek digital experiences. Explore my latest projects and creations below.</p>
+      <h1>Building sleek <br><span class="highlight">digital experiences.</span></h1>
+      <p class="bio">Hi, I'm <strong>Ayoub</strong> — a web & software developer crafting responsive interfaces, automotive showcases, and custom Android games & apps.</p>
+      <div class="hero-actions">
+        <a href="#projects" id="explore-btn" data-scroll-target="projects" class="btn-primary">
+          Explore Projects <i class="fa-solid fa-arrow-down"></i>
+        </a>
+        <a href="https://github.com/ayouboby" target="_blank" class="btn-secondary">
+          <i class="fa-brands fa-github"></i> GitHub Profile
+        </a>
+      </div>
     </header>
 
-    <!-- 1. Featured Highlights (BMW Gallery & First Site Together) -->
-    <div class="section-title">Key Highlights</div>
-    
-    <div class="featured-grid">
-      <!-- BMW Gallery -->
-      <a href="https://ayouboby.github.io/BMW_HUB/" target="_blank" class="card featured">
-        <div class="card-top">
-          <div class="card-icon"><i class="fa-solid fa-car"></i></div>
-          <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
-        </div>
-        <div>
-          <div class="card-title">BMW Gallery</div>
-          <div class="card-desc">A curated high-definition visual gallery dedicated to BMW models and automotive culture.</div>
-        </div>
-      </a>
-
-      <!-- BMW V2 -->
-      <a href="https://ayouboby.github.io/BMW/" target="_blank" class="card">
-        <div class="card-top">
-          <div class="card-icon"><i class="fa-solid fa-car-side"></i></div>
-          <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
-        </div>
-        <div>
-          <div class="card-title">BMW V2</div>
-          <div class="card-desc">Second revision focusing on dynamic UI & design.</div>
-        </div>
-      </a>
-
-      <!-- BMW V1 -->
-      <a href="https://ayouboby.github.io/first/" target="_blank" class="card featured">
-        <div class="card-top">
-          <div class="card-icon"><i class="fa-solid fa-car-rear"></i></i></div>
-          <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
-        </div>
-        <div>
-          <div class="card-title">BMW V1</div>
-          <div class="card-desc">Where it all started </div>
-        </div>
-      </a>
-    </div>
-
-    <!-- 2. Other Web Projects -->
-    <div class="section-title">Other Projects & Apps</div>
-
-    <div class="projects-grid">
-      <!-- GTA SA Hub -->
-      <a href="https://ayouboby.github.io/gta_sa/" target="_blank" class="card">
-        <div class="card-top">
-          <div class="card-icon"><i class="fa-solid fa-gamepad"></i></div>
-          <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
-        </div>
-        <div>
-          <div class="card-title">GTA San Andreas</div>
-          <div class="card-desc">Dedicated download & resource hub for GTA SA.</div>
-        </div>
-      </a>
-
-      <!-- AxM App -->
-      <a href="https://www.appcreator24.com/app3955779-d56m2i" target="_blank" class="card">
-        <div class="card-top">
-          <div class="card-icon"><i class="fa-solid fa-comments"></i></div>
-          <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
-        </div>
-        <div>
-          <div class="card-title">AxM Chat</div>
-          <div class="card-desc">Custom mobile messaging & chat application.</div>
-        </div>
-      </a>
-
-      <!-- Birthday Gift -->
-      <a href="https://ayouboby.github.io/happy_birthday/?fbclid=PAb21jcAOIR1RleHRuA2FlbQIxMABzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAacscJ5Db6EuYGCMaQ4zIzLTMxNuX8O8bGuSj9M_Ll63FAVrOMgyceG1CY5R3A_aem_UmT66LUtsqgGaEkTwT37nA" target="_blank" class="card">
-        <div class="card-top">
-          <div class="card-icon"><i class="fa-solid fa-gift"></i></div>
-          <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
-        </div>
-        <div>
-          <div class="card-title">Birthday Experience</div>
-          <div class="card-desc">Custom interactive web page for special birthday gifts.</div>
-        </div>
-      </a>
-
-      <!-- Custom Browser Homepage -->
-      <a href="https://ayouboby.github.io/home/" target="_blank" class="card">
-        <div class="card-top">
-          <div class="card-icon"><i class="fa-solid fa-compass"></i></div>
-          <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
-        </div>
-        <div>
-          <div class="card-title">Browser Startpage</div>
-          <div class="card-desc">Minimalist customizable dashboard for browser start screens.</div>
-        </div>
-      </a>
-
+    <!-- 1. Featured Highlights (Asymmetric Bento Layout) -->
+    <section id="highlights">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-num">01 //</span> Featured Series</h2>
+        <span class="section-count">AUTOMOTIVE UI</span>
+      </div>
       
-    </div>
+      <div class="bento-grid">
+        <!-- Primary Feature: BMW Gallery -->
+        <div class="bento-main">
+          <a href="https://ayouboby.github.io/BMW_HUB/" target="_blank" class="card featured-hero">
+            <div>
+              <div class="card-top">
+                <div class="card-icon"><i class="fa-solid fa-car"></i></div>
+                <div class="card-meta-right">
+                  <span class="badge-new">FLAGSHIP</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-title">BMW Hub & Gallery</div>
+                <div class="card-desc">A curated high-definition visual showcase dedicated to BMW M-Series engineering, specs, and automotive culture with dark-gold styling.</div>
+              </div>
+            </div>
+            <div class="card-tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3 Grid</span>
+              <span class="tag">Interactive UI</span>
+            </div>
+          </a>
+        </div>
 
-    <!-- 3. Socials Section -->
-    <div class="section-title">Elsewhere</div>
+        <!-- Secondary Stack: V2 & V1 -->
+        <div class="bento-side">
+          <a href="https://ayouboby.github.io/BMW/" target="_blank" class="card">
+            <div>
+              <div class="card-top">
+                <div class="card-icon"><i class="fa-solid fa-car-side"></i></div>
+                <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
+              </div>
+              <div class="card-body">
+                <div class="card-title">BMW Concept V2</div>
+                <div class="card-desc">Second iteration exploring dynamic layouts, transitions, and responsive card architecture.</div>
+              </div>
+            </div>
+            <div class="card-tags">
+              <span class="tag">UI Revision</span>
+              <span class="tag">Responsive</span>
+            </div>
+          </a>
 
-    <div class="projects-grid">
-      <a href="https://github.com/ayouboby" target="_blank" class="card">
-        <div class="card-top">
-          <div class="card-icon"><i class="fa-brands fa-github"></i></div>
-          <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
+          <a href="https://ayouboby.github.io/first/" target="_blank" class="card">
+            <div>
+              <div class="card-top">
+                <div class="card-icon"><i class="fa-solid fa-car-rear"></i></div>
+                <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
+              </div>
+              <div class="card-body">
+                <div class="card-title">BMW Origin V1</div>
+                <div class="card-desc">The foundational first build where my front-end design journey started.</div>
+              </div>
+            </div>
+            <div class="card-tags">
+              <span class="tag">Archive</span>
+              <span class="tag">v1.0</span>
+            </div>
+          </a>
         </div>
-        <div>
-          <div class="card-title">GitHub</div>
-          <div class="card-desc">Source code, repositories & open-source work.</div>
-        </div>
-      </a>
+      </div>
+    </section>
 
-      <a href="https://www.instagram.com/ayoub_0by/" target="_blank" class="card">
-        <div class="card-top">
-          <div class="card-icon"><i class="fa-brands fa-instagram"></i></div>
-          <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
-        </div>
-        <div>
-          <div class="card-title">Instagram</div>
-          <div class="card-desc">Follow along @ayoub_0by for updates.</div>
-        </div>
-      </a>
-    </div>
+    <!-- 2. Web Projects Section -->
+    <section id="projects">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-num">02 //</span> Web Projects</h2>
+        <span class="section-count">03 SITES</span>
+      </div>
+
+      <div class="projects-grid">
+        <!-- GTA SA Hub -->
+        <a href="https://ayouboby.github.io/gta_sa/" target="_blank" class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-gamepad"></i></div>
+              <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
+            </div>
+            <div class="card-body">
+              <div class="card-title">GTA San Andreas Hub</div>
+              <div class="card-desc">Dedicated resource, mods, and download portal built for GTA SA players.</div>
+            </div>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Web Portal</span>
+            <span class="tag">Gaming</span>
+          </div>
+        </a>
+
+        <!-- Birthday Gift -->
+        <a href="https://ayouboby.github.io/happy_birthday/" target="_blank" class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-gift"></i></div>
+              <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
+            </div>
+            <div class="card-body">
+              <div class="card-title">Birthday Experience</div>
+              <div class="card-desc">Interactive animated web experience designed for personalized digital gifts.</div>
+            </div>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Animation</span>
+            <span class="tag">Interactive</span>
+          </div>
+        </a>
+
+        <!-- Custom Browser Homepage -->
+        <a href="https://ayouboby.github.io/home/" target="_blank" class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-compass"></i></div>
+              <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
+            </div>
+            <div class="card-body">
+              <div class="card-title">Browser Startpage</div>
+              <div class="card-desc">Minimalist, fast-loading customizable dashboard for daily browser start screens.</div>
+            </div>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Productivity</span>
+            <span class="tag">Dashboard</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. Dedicated Mobile Apps & APKs Section -->
+    <section id="apps">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-num">03 //</span> Mobile Apps & APKs</h2>
+        <span class="section-count">04 RELEASES</span>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Backrooms APK -->
+        <a href="https://www.mediafire.com/file/0620tchw5py8yif/backrooms-apk.zip/file" target="_blank" class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-ghost"></i></div>
+              <div class="card-meta-right">
+                <span class="badge-new">NEW</span>
+                <i class="fa-solid fa-download card-arrow"></i>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-title">Backrooms Mobile</div>
+              <div class="card-desc">Atmospheric horror survival game build packaged for Android devices.</div>
+            </div>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Android APK</span>
+            <span class="tag">Horror</span>
+          </div>
+        </a>
+
+        <!-- Road Rush APK -->
+        <a href="https://www.mediafire.com/file/t4kq2qatntqcmfn/road-rush-apk+(4).zip/file" target="_blank" class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-gauge-high"></i></div>
+              <div class="card-meta-right">
+                <span class="badge-new">NEW</span>
+                <i class="fa-solid fa-download card-arrow"></i>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-title">Road Rush</div>
+              <div class="card-desc">High-speed arcade street racing experience built for Android.</div>
+            </div>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Android APK</span>
+            <span class="tag">Racing</span>
+          </div>
+        </a>
+
+        <!-- StrikeZone FPS APK -->
+        <a href="https://www.mediafire.com/file/v546vrr5ugdzvt6/StrikeZoneFPS-apk.zip/file" target="_blank" class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-crosshairs"></i></div>
+              <div class="card-meta-right">
+                <span class="badge-new">NEW</span>
+                <i class="fa-solid fa-download card-arrow"></i>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-title">StrikeZone FPS</div>
+              <div class="card-desc">Tactical first-person shooter mobile build featuring fast-paced combat.</div>
+            </div>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Android APK</span>
+            <span class="tag">FPS</span>
+          </div>
+        </a>
+
+        <!-- AxM App -->
+        <a href="https://www.appcreator24.com/app3955779-d56m2i" target="_blank" class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-comments"></i></div>
+              <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
+            </div>
+            <div class="card-body">
+              <div class="card-title">AxM Chat</div>
+              <div class="card-desc">Custom mobile messaging and real-time community chat application.</div>
+            </div>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Mobile App</span>
+            <span class="tag">Messaging</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. Connect Section -->
+    <section id="connect">
+      <div class="section-header">
+        <h2 class="section-title"><span class="section-num">04 //</span> Elsewhere</h2>
+        <span class="section-count">SOCIALS</span>
+      </div>
+
+      <div class="projects-grid" style="margin-bottom: 0;">
+        <a href="https://github.com/ayouboby" target="_blank" class="card">
+          <div class="card-top">
+            <div class="card-icon"><i class="fa-brands fa-github"></i></div>
+            <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
+          </div>
+          <div class="card-body">
+            <div class="card-title">GitHub · @ayouboby</div>
+            <div class="card-desc">Explore source code, repositories, and open-source experiments.</div>
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/ayoub_0by/" target="_blank" class="card">
+          <div class="card-top">
+            <div class="card-icon"><i class="fa-brands fa-instagram"></i></div>
+            <i class="fa-solid fa-arrow-up-right-from-square card-arrow"></i>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Instagram · @ayoub_0by</div>
+            <div class="card-desc">Direct messages, dev updates, and behind-the-scenes stories.</div>
+          </div>
+        </a>
+      </div>
+    </section>
 
     <!-- Footer -->
     <footer>
-      <p>© 2026 <a href="https://www.instagram.com/ayoub_0by/" target="_blank">Ayoub</a>. All rights reserved.</p>
+      <p>© 2026 <a href="https://www.instagram.com/ayoub_0by/" target="_blank">Ayoub</a> · Engineered with precision.</p>
       <div class="social-links">
-        <a href="https://github.com/ayouboby" target="_blank" class="social-btn"><i class="fa-brands fa-github"></i></a>
-        <a href="https://www.instagram.com/ayoub_0by/" target="_blank" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://github.com/ayouboby" target="_blank" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.instagram.com/ayoub_0by/" target="_blank" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
       </div>
     </footer>
 
   </div>
 
-  <!-- Floating Contact CTA -->
-  <a href="https://www.instagram.com/ayoub_0by/" target="_blank" class="float-contact">
-    <i class="fa-brands fa-instagram"></i> Get In Touch
-  </a>
+  <!-- Interactive Cursor Spotlight & Section Navigation Animations -->
+  <script>
+    // 1. Cursor spotlight tracking on desktop pointer devices
+    if (window.matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+
+    // 2. Smooth Eased Scroll + Section Entrance Cascade for Explore Button & All Nav Links
+    let activeScrollFrame = null;
+
+    function animateScrollToSection(targetId, triggerElement, event) {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+
+      if (event) event.preventDefault();
+
+      // Ripple effect when clicking primary CTA button
+      if (triggerElement && triggerElement.classList.contains('btn-primary') && event) {
+        const ripple = document.createElement('span');
+        ripple.classList.add('btn-ripple');
+        const rect = triggerElement.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        ripple.style.width = ripple.style.height = `${size}px`;
+        ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+        ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+        triggerElement.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+      }
+
+      // Highlight active desktop & mobile nav items
+      document.querySelectorAll('[data-scroll-target]').forEach(link => {
+        link.classList.toggle('active-link', link.dataset.scrollTarget === targetId);
+      });
+
+      // Cancel any ongoing scroll animation
+      if (activeScrollFrame) cancelAnimationFrame(activeScrollFrame);
+
+      const navHeight = document.querySelector('nav')?.offsetHeight || 72;
+      const navOffset = targetId === 'top' ? 0 : navHeight + 18;
+      const startY = window.scrollY;
+      const rawTargetY = target.getBoundingClientRect().top + startY - navOffset;
+      const maxScrollY = document.documentElement.scrollHeight - window.innerHeight;
+      const targetY = Math.max(0, Math.min(rawTargetY, maxScrollY));
+      const distance = targetY - startY;
+      const duration = Math.min(850, Math.max(450, Math.abs(distance) * 0.6));
+      let startTime = null;
+
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function scrollStep(timestamp) {
+        if (!startTime) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        window.scrollTo(0, startY + distance * easeOutCubic(progress));
+
+        if (progress < 1) {
+          activeScrollFrame = requestAnimationFrame(scrollStep);
+        } else {
+          activeScrollFrame = null;
+          if (targetId !== 'top') {
+            triggerSectionEntrance(target);
+          }
+        }
+      }
+
+      if (Math.abs(distance) < 10 && targetId !== 'top') {
+        triggerSectionEntrance(target);
+      } else {
+        activeScrollFrame = requestAnimationFrame(scrollStep);
+      }
+    }
+
+    function triggerSectionEntrance(sectionEl) {
+      const header = sectionEl.querySelector('.section-header');
+      if (header) {
+        header.classList.remove('highlight-flash');
+        void header.offsetWidth;
+        header.classList.add('highlight-flash');
+      }
+
+      const cards = sectionEl.querySelectorAll('.card');
+      cards.forEach((card, index) => {
+        card.classList.remove('reveal-pop');
+        void card.offsetWidth;
+        card.style.animationDelay = `${index * 75}ms`;
+        card.classList.add('reveal-pop');
+      });
+    }
+
+    document.querySelectorAll('[data-scroll-target]').forEach(trigger => {
+      trigger.addEventListener('click', function(e) {
+        animateScrollToSection(this.dataset.scrollTarget, this, e);
+      });
+    });
+  </script>
 
 </body>
 </html>
